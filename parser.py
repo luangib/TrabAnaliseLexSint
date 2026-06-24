@@ -171,23 +171,24 @@ def p_error(p):
 parser = yacc.yacc()
 
 # --- ÁREA DE TESTE DA FASE 5 ---
+import sys
+
+# --- ÁREA DE EXECUÇÃO ---
 if __name__ == '__main__':
-    data = '''
-    dispositivo: {Termometro, temperatura}
-    dispositivo: {higrometro, umidade}
-    dispositivo: {ventilador}
-    dispositivo: {celular}
-    dispositivo: {monitor}
+    if len(sys.argv) < 2:
+        print("Uso correto: python parser.py <arquivo.obsact>")
+        sys.exit(1)
+        
+    arquivo_entrada = sys.argv[1]
     
-    set temperatura = 40.
-    
-    se temperatura > 30 entao
-        ligar ventilador.
-        enviar alerta ("Temperatura em", temperatura) para todos: celular, monitor.
-    
-    se umidade < 40 entao
-        enviar alerta ("Ar seco detectado") celular.
-    '''
+    try:
+        with open(arquivo_entrada, 'r') as file:
+            data = file.read()
+    except FileNotFoundError:
+        print(f"Erro: O arquivo '{arquivo_entrada}' não foi encontrado.")
+        sys.exit(1)
+        
+    print(f"Lendo o arquivo: {arquivo_entrada}")
     print("Iniciando Transpilacao (ObsAct -> Python)...\n")
     
     # Limpando os sets globais para garantir um teste limpo
@@ -197,9 +198,7 @@ if __name__ == '__main__':
     codigo_python = parser.parse(data)
     
     if codigo_python:
-        print("=== CODIGO GERADO COM SUCESSO ===")
-        print(codigo_python)
-        print("=================================\n")
+        print("=== CODIGO GERADO COM SUCESSO ===\n")
         
         # Salva o código em um arquivo e o executa
         with open("saida.py", "w") as f:
