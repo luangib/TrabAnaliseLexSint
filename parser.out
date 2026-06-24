@@ -1,0 +1,952 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> devices cmds
+Rule 2     devices -> device devices
+Rule 3     devices -> device
+Rule 4     device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE
+Rule 5     device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE
+Rule 6     cmds -> cmd PONTO cmds
+Rule 7     cmds -> cmd PONTO
+Rule 8     cmds -> cmd
+Rule 9     cmd -> attrib
+Rule 10    cmd -> obsact
+Rule 11    cmd -> act
+Rule 12    attrib -> SET NAMEDEVICE ATRIBUICAO var
+Rule 13    attrib -> SET NAMEDEVICE ATRIBUICAO actexecute
+Rule 14    obsact -> SE obs ENTAO cmds
+Rule 15    obsact -> SE obs ENTAO cmds SENAO cmds
+Rule 16    obs -> NAMEDEVICE oplogic var
+Rule 17    obs -> NAMEDEVICE oplogic var AND obs
+Rule 18    var -> NUM
+Rule 19    var -> BOOL
+Rule 20    act -> actexecute
+Rule 21    act -> actalert
+Rule 22    actexecute -> action NAMEDEVICE
+Rule 23    actexecute -> action LPAREN NAMEDEVICE RPAREN
+Rule 24    devicelist -> NAMEDEVICE VIRGULA devicelist
+Rule 25    devicelist -> NAMEDEVICE
+Rule 26    actalert -> ENVIAR ALERTA LPAREN MSG RPAREN NAMEDEVICE
+Rule 27    actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE
+Rule 28    actalert -> ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist
+Rule 29    actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist
+Rule 30    action -> LIGAR
+Rule 31    action -> DESLIGAR
+Rule 32    action -> VERIFICAR
+Rule 33    oplogic -> MAIOR
+Rule 34    oplogic -> MENOR
+Rule 35    oplogic -> MAIOR_IGUAL
+Rule 36    oplogic -> MENOR_IGUAL
+Rule 37    oplogic -> IGUAL_LOGICO
+Rule 38    oplogic -> DIFERENTE
+
+Terminals, with rules where they appear
+
+ALERTA               : 26 27 28 29
+AND                  : 17
+ATRIBUICAO           : 12 13
+BOOL                 : 19
+DESLIGAR             : 31
+DIFERENTE            : 38
+DISPOSITIVO          : 4 5
+DOIS_PONTOS          : 4 5 28 29
+ENTAO                : 14 15
+ENVIAR               : 26 27 28 29
+IGUAL_LOGICO         : 37
+LBRACE               : 4 5
+LIGAR                : 30
+LPAREN               : 23 26 27 28 29
+MAIOR                : 33
+MAIOR_IGUAL          : 35
+MENOR                : 34
+MENOR_IGUAL          : 36
+MSG                  : 26 27 28 29
+NAMEDEVICE           : 4 5 5 12 13 16 17 22 23 24 25 26 27 27 29
+NUM                  : 18
+PARA                 : 28 29
+PONTO                : 6 7
+RBRACE               : 4 5
+RPAREN               : 23 26 27 28 29
+SE                   : 14 15
+SENAO                : 15
+SET                  : 12 13
+TODOS                : 28 29
+VERIFICAR            : 32
+VIRGULA              : 5 24 27 29
+error                : 
+
+Nonterminals, with rules where they appear
+
+act                  : 11
+actalert             : 21
+actexecute           : 13 20
+action               : 22 23
+attrib               : 9
+cmd                  : 6 7 8
+cmds                 : 1 6 14 15 15
+device               : 2 3
+devicelist           : 24 28 29
+devices              : 1 2
+obs                  : 14 15 17
+obsact               : 10
+oplogic              : 16 17
+program              : 0
+var                  : 12 16 17
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . devices cmds
+    (2) devices -> . device devices
+    (3) devices -> . device
+    (4) device -> . DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE
+    (5) device -> . DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE
+
+    DISPOSITIVO     shift and go to state 4
+
+    program                        shift and go to state 1
+    devices                        shift and go to state 2
+    device                         shift and go to state 3
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> devices . cmds
+    (6) cmds -> . cmd PONTO cmds
+    (7) cmds -> . cmd PONTO
+    (8) cmds -> . cmd
+    (9) cmd -> . attrib
+    (10) cmd -> . obsact
+    (11) cmd -> . act
+    (12) attrib -> . SET NAMEDEVICE ATRIBUICAO var
+    (13) attrib -> . SET NAMEDEVICE ATRIBUICAO actexecute
+    (14) obsact -> . SE obs ENTAO cmds
+    (15) obsact -> . SE obs ENTAO cmds SENAO cmds
+    (20) act -> . actexecute
+    (21) act -> . actalert
+    (22) actexecute -> . action NAMEDEVICE
+    (23) actexecute -> . action LPAREN NAMEDEVICE RPAREN
+    (26) actalert -> . ENVIAR ALERTA LPAREN MSG RPAREN NAMEDEVICE
+    (27) actalert -> . ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE
+    (28) actalert -> . ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (29) actalert -> . ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (30) action -> . LIGAR
+    (31) action -> . DESLIGAR
+    (32) action -> . VERIFICAR
+
+    SET             shift and go to state 10
+    SE              shift and go to state 12
+    ENVIAR          shift and go to state 15
+    LIGAR           shift and go to state 16
+    DESLIGAR        shift and go to state 17
+    VERIFICAR       shift and go to state 18
+
+    cmds                           shift and go to state 5
+    cmd                            shift and go to state 6
+    attrib                         shift and go to state 7
+    obsact                         shift and go to state 8
+    act                            shift and go to state 9
+    actexecute                     shift and go to state 11
+    actalert                       shift and go to state 13
+    action                         shift and go to state 14
+
+state 3
+
+    (2) devices -> device . devices
+    (3) devices -> device .
+    (2) devices -> . device devices
+    (3) devices -> . device
+    (4) device -> . DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE
+    (5) device -> . DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE
+
+    SET             reduce using rule 3 (devices -> device .)
+    SE              reduce using rule 3 (devices -> device .)
+    ENVIAR          reduce using rule 3 (devices -> device .)
+    LIGAR           reduce using rule 3 (devices -> device .)
+    DESLIGAR        reduce using rule 3 (devices -> device .)
+    VERIFICAR       reduce using rule 3 (devices -> device .)
+    DISPOSITIVO     shift and go to state 4
+
+    device                         shift and go to state 3
+    devices                        shift and go to state 19
+
+state 4
+
+    (4) device -> DISPOSITIVO . DOIS_PONTOS LBRACE NAMEDEVICE RBRACE
+    (5) device -> DISPOSITIVO . DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE
+
+    DOIS_PONTOS     shift and go to state 20
+
+
+state 5
+
+    (1) program -> devices cmds .
+
+    $end            reduce using rule 1 (program -> devices cmds .)
+
+
+state 6
+
+    (6) cmds -> cmd . PONTO cmds
+    (7) cmds -> cmd . PONTO
+    (8) cmds -> cmd .
+
+  ! shift/reduce conflict for PONTO resolved as shift
+    PONTO           shift and go to state 21
+    $end            reduce using rule 8 (cmds -> cmd .)
+    SENAO           reduce using rule 8 (cmds -> cmd .)
+
+  ! PONTO           [ reduce using rule 8 (cmds -> cmd .) ]
+
+
+state 7
+
+    (9) cmd -> attrib .
+
+    PONTO           reduce using rule 9 (cmd -> attrib .)
+    $end            reduce using rule 9 (cmd -> attrib .)
+    SENAO           reduce using rule 9 (cmd -> attrib .)
+
+
+state 8
+
+    (10) cmd -> obsact .
+
+    PONTO           reduce using rule 10 (cmd -> obsact .)
+    $end            reduce using rule 10 (cmd -> obsact .)
+    SENAO           reduce using rule 10 (cmd -> obsact .)
+
+
+state 9
+
+    (11) cmd -> act .
+
+    PONTO           reduce using rule 11 (cmd -> act .)
+    $end            reduce using rule 11 (cmd -> act .)
+    SENAO           reduce using rule 11 (cmd -> act .)
+
+
+state 10
+
+    (12) attrib -> SET . NAMEDEVICE ATRIBUICAO var
+    (13) attrib -> SET . NAMEDEVICE ATRIBUICAO actexecute
+
+    NAMEDEVICE      shift and go to state 22
+
+
+state 11
+
+    (20) act -> actexecute .
+
+    PONTO           reduce using rule 20 (act -> actexecute .)
+    $end            reduce using rule 20 (act -> actexecute .)
+    SENAO           reduce using rule 20 (act -> actexecute .)
+
+
+state 12
+
+    (14) obsact -> SE . obs ENTAO cmds
+    (15) obsact -> SE . obs ENTAO cmds SENAO cmds
+    (16) obs -> . NAMEDEVICE oplogic var
+    (17) obs -> . NAMEDEVICE oplogic var AND obs
+
+    NAMEDEVICE      shift and go to state 24
+
+    obs                            shift and go to state 23
+
+state 13
+
+    (21) act -> actalert .
+
+    PONTO           reduce using rule 21 (act -> actalert .)
+    $end            reduce using rule 21 (act -> actalert .)
+    SENAO           reduce using rule 21 (act -> actalert .)
+
+
+state 14
+
+    (22) actexecute -> action . NAMEDEVICE
+    (23) actexecute -> action . LPAREN NAMEDEVICE RPAREN
+
+    NAMEDEVICE      shift and go to state 25
+    LPAREN          shift and go to state 26
+
+
+state 15
+
+    (26) actalert -> ENVIAR . ALERTA LPAREN MSG RPAREN NAMEDEVICE
+    (27) actalert -> ENVIAR . ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE
+    (28) actalert -> ENVIAR . ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (29) actalert -> ENVIAR . ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist
+
+    ALERTA          shift and go to state 27
+
+
+state 16
+
+    (30) action -> LIGAR .
+
+    NAMEDEVICE      reduce using rule 30 (action -> LIGAR .)
+    LPAREN          reduce using rule 30 (action -> LIGAR .)
+
+
+state 17
+
+    (31) action -> DESLIGAR .
+
+    NAMEDEVICE      reduce using rule 31 (action -> DESLIGAR .)
+    LPAREN          reduce using rule 31 (action -> DESLIGAR .)
+
+
+state 18
+
+    (32) action -> VERIFICAR .
+
+    NAMEDEVICE      reduce using rule 32 (action -> VERIFICAR .)
+    LPAREN          reduce using rule 32 (action -> VERIFICAR .)
+
+
+state 19
+
+    (2) devices -> device devices .
+
+    SET             reduce using rule 2 (devices -> device devices .)
+    SE              reduce using rule 2 (devices -> device devices .)
+    ENVIAR          reduce using rule 2 (devices -> device devices .)
+    LIGAR           reduce using rule 2 (devices -> device devices .)
+    DESLIGAR        reduce using rule 2 (devices -> device devices .)
+    VERIFICAR       reduce using rule 2 (devices -> device devices .)
+
+
+state 20
+
+    (4) device -> DISPOSITIVO DOIS_PONTOS . LBRACE NAMEDEVICE RBRACE
+    (5) device -> DISPOSITIVO DOIS_PONTOS . LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE
+
+    LBRACE          shift and go to state 28
+
+
+state 21
+
+    (6) cmds -> cmd PONTO . cmds
+    (7) cmds -> cmd PONTO .
+    (6) cmds -> . cmd PONTO cmds
+    (7) cmds -> . cmd PONTO
+    (8) cmds -> . cmd
+    (9) cmd -> . attrib
+    (10) cmd -> . obsact
+    (11) cmd -> . act
+    (12) attrib -> . SET NAMEDEVICE ATRIBUICAO var
+    (13) attrib -> . SET NAMEDEVICE ATRIBUICAO actexecute
+    (14) obsact -> . SE obs ENTAO cmds
+    (15) obsact -> . SE obs ENTAO cmds SENAO cmds
+    (20) act -> . actexecute
+    (21) act -> . actalert
+    (22) actexecute -> . action NAMEDEVICE
+    (23) actexecute -> . action LPAREN NAMEDEVICE RPAREN
+    (26) actalert -> . ENVIAR ALERTA LPAREN MSG RPAREN NAMEDEVICE
+    (27) actalert -> . ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE
+    (28) actalert -> . ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (29) actalert -> . ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (30) action -> . LIGAR
+    (31) action -> . DESLIGAR
+    (32) action -> . VERIFICAR
+
+    $end            reduce using rule 7 (cmds -> cmd PONTO .)
+    SENAO           reduce using rule 7 (cmds -> cmd PONTO .)
+    PONTO           reduce using rule 7 (cmds -> cmd PONTO .)
+    SET             shift and go to state 10
+    SE              shift and go to state 12
+    ENVIAR          shift and go to state 15
+    LIGAR           shift and go to state 16
+    DESLIGAR        shift and go to state 17
+    VERIFICAR       shift and go to state 18
+
+    cmd                            shift and go to state 6
+    cmds                           shift and go to state 29
+    attrib                         shift and go to state 7
+    obsact                         shift and go to state 8
+    act                            shift and go to state 9
+    actexecute                     shift and go to state 11
+    actalert                       shift and go to state 13
+    action                         shift and go to state 14
+
+state 22
+
+    (12) attrib -> SET NAMEDEVICE . ATRIBUICAO var
+    (13) attrib -> SET NAMEDEVICE . ATRIBUICAO actexecute
+
+    ATRIBUICAO      shift and go to state 30
+
+
+state 23
+
+    (14) obsact -> SE obs . ENTAO cmds
+    (15) obsact -> SE obs . ENTAO cmds SENAO cmds
+
+    ENTAO           shift and go to state 31
+
+
+state 24
+
+    (16) obs -> NAMEDEVICE . oplogic var
+    (17) obs -> NAMEDEVICE . oplogic var AND obs
+    (33) oplogic -> . MAIOR
+    (34) oplogic -> . MENOR
+    (35) oplogic -> . MAIOR_IGUAL
+    (36) oplogic -> . MENOR_IGUAL
+    (37) oplogic -> . IGUAL_LOGICO
+    (38) oplogic -> . DIFERENTE
+
+    MAIOR           shift and go to state 33
+    MENOR           shift and go to state 34
+    MAIOR_IGUAL     shift and go to state 35
+    MENOR_IGUAL     shift and go to state 36
+    IGUAL_LOGICO    shift and go to state 37
+    DIFERENTE       shift and go to state 38
+
+    oplogic                        shift and go to state 32
+
+state 25
+
+    (22) actexecute -> action NAMEDEVICE .
+
+    PONTO           reduce using rule 22 (actexecute -> action NAMEDEVICE .)
+    $end            reduce using rule 22 (actexecute -> action NAMEDEVICE .)
+    SENAO           reduce using rule 22 (actexecute -> action NAMEDEVICE .)
+
+
+state 26
+
+    (23) actexecute -> action LPAREN . NAMEDEVICE RPAREN
+
+    NAMEDEVICE      shift and go to state 39
+
+
+state 27
+
+    (26) actalert -> ENVIAR ALERTA . LPAREN MSG RPAREN NAMEDEVICE
+    (27) actalert -> ENVIAR ALERTA . LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE
+    (28) actalert -> ENVIAR ALERTA . LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (29) actalert -> ENVIAR ALERTA . LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist
+
+    LPAREN          shift and go to state 40
+
+
+state 28
+
+    (4) device -> DISPOSITIVO DOIS_PONTOS LBRACE . NAMEDEVICE RBRACE
+    (5) device -> DISPOSITIVO DOIS_PONTOS LBRACE . NAMEDEVICE VIRGULA NAMEDEVICE RBRACE
+
+    NAMEDEVICE      shift and go to state 41
+
+
+state 29
+
+    (6) cmds -> cmd PONTO cmds .
+
+    $end            reduce using rule 6 (cmds -> cmd PONTO cmds .)
+    SENAO           reduce using rule 6 (cmds -> cmd PONTO cmds .)
+    PONTO           reduce using rule 6 (cmds -> cmd PONTO cmds .)
+
+
+state 30
+
+    (12) attrib -> SET NAMEDEVICE ATRIBUICAO . var
+    (13) attrib -> SET NAMEDEVICE ATRIBUICAO . actexecute
+    (18) var -> . NUM
+    (19) var -> . BOOL
+    (22) actexecute -> . action NAMEDEVICE
+    (23) actexecute -> . action LPAREN NAMEDEVICE RPAREN
+    (30) action -> . LIGAR
+    (31) action -> . DESLIGAR
+    (32) action -> . VERIFICAR
+
+    NUM             shift and go to state 44
+    BOOL            shift and go to state 45
+    LIGAR           shift and go to state 16
+    DESLIGAR        shift and go to state 17
+    VERIFICAR       shift and go to state 18
+
+    var                            shift and go to state 42
+    actexecute                     shift and go to state 43
+    action                         shift and go to state 14
+
+state 31
+
+    (14) obsact -> SE obs ENTAO . cmds
+    (15) obsact -> SE obs ENTAO . cmds SENAO cmds
+    (6) cmds -> . cmd PONTO cmds
+    (7) cmds -> . cmd PONTO
+    (8) cmds -> . cmd
+    (9) cmd -> . attrib
+    (10) cmd -> . obsact
+    (11) cmd -> . act
+    (12) attrib -> . SET NAMEDEVICE ATRIBUICAO var
+    (13) attrib -> . SET NAMEDEVICE ATRIBUICAO actexecute
+    (14) obsact -> . SE obs ENTAO cmds
+    (15) obsact -> . SE obs ENTAO cmds SENAO cmds
+    (20) act -> . actexecute
+    (21) act -> . actalert
+    (22) actexecute -> . action NAMEDEVICE
+    (23) actexecute -> . action LPAREN NAMEDEVICE RPAREN
+    (26) actalert -> . ENVIAR ALERTA LPAREN MSG RPAREN NAMEDEVICE
+    (27) actalert -> . ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE
+    (28) actalert -> . ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (29) actalert -> . ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (30) action -> . LIGAR
+    (31) action -> . DESLIGAR
+    (32) action -> . VERIFICAR
+
+    SET             shift and go to state 10
+    SE              shift and go to state 12
+    ENVIAR          shift and go to state 15
+    LIGAR           shift and go to state 16
+    DESLIGAR        shift and go to state 17
+    VERIFICAR       shift and go to state 18
+
+    cmds                           shift and go to state 46
+    cmd                            shift and go to state 6
+    attrib                         shift and go to state 7
+    obsact                         shift and go to state 8
+    act                            shift and go to state 9
+    actexecute                     shift and go to state 11
+    actalert                       shift and go to state 13
+    action                         shift and go to state 14
+
+state 32
+
+    (16) obs -> NAMEDEVICE oplogic . var
+    (17) obs -> NAMEDEVICE oplogic . var AND obs
+    (18) var -> . NUM
+    (19) var -> . BOOL
+
+    NUM             shift and go to state 44
+    BOOL            shift and go to state 45
+
+    var                            shift and go to state 47
+
+state 33
+
+    (33) oplogic -> MAIOR .
+
+    NUM             reduce using rule 33 (oplogic -> MAIOR .)
+    BOOL            reduce using rule 33 (oplogic -> MAIOR .)
+
+
+state 34
+
+    (34) oplogic -> MENOR .
+
+    NUM             reduce using rule 34 (oplogic -> MENOR .)
+    BOOL            reduce using rule 34 (oplogic -> MENOR .)
+
+
+state 35
+
+    (35) oplogic -> MAIOR_IGUAL .
+
+    NUM             reduce using rule 35 (oplogic -> MAIOR_IGUAL .)
+    BOOL            reduce using rule 35 (oplogic -> MAIOR_IGUAL .)
+
+
+state 36
+
+    (36) oplogic -> MENOR_IGUAL .
+
+    NUM             reduce using rule 36 (oplogic -> MENOR_IGUAL .)
+    BOOL            reduce using rule 36 (oplogic -> MENOR_IGUAL .)
+
+
+state 37
+
+    (37) oplogic -> IGUAL_LOGICO .
+
+    NUM             reduce using rule 37 (oplogic -> IGUAL_LOGICO .)
+    BOOL            reduce using rule 37 (oplogic -> IGUAL_LOGICO .)
+
+
+state 38
+
+    (38) oplogic -> DIFERENTE .
+
+    NUM             reduce using rule 38 (oplogic -> DIFERENTE .)
+    BOOL            reduce using rule 38 (oplogic -> DIFERENTE .)
+
+
+state 39
+
+    (23) actexecute -> action LPAREN NAMEDEVICE . RPAREN
+
+    RPAREN          shift and go to state 48
+
+
+state 40
+
+    (26) actalert -> ENVIAR ALERTA LPAREN . MSG RPAREN NAMEDEVICE
+    (27) actalert -> ENVIAR ALERTA LPAREN . MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE
+    (28) actalert -> ENVIAR ALERTA LPAREN . MSG RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (29) actalert -> ENVIAR ALERTA LPAREN . MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist
+
+    MSG             shift and go to state 49
+
+
+state 41
+
+    (4) device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE . RBRACE
+    (5) device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE . VIRGULA NAMEDEVICE RBRACE
+
+    RBRACE          shift and go to state 50
+    VIRGULA         shift and go to state 51
+
+
+state 42
+
+    (12) attrib -> SET NAMEDEVICE ATRIBUICAO var .
+
+    PONTO           reduce using rule 12 (attrib -> SET NAMEDEVICE ATRIBUICAO var .)
+    $end            reduce using rule 12 (attrib -> SET NAMEDEVICE ATRIBUICAO var .)
+    SENAO           reduce using rule 12 (attrib -> SET NAMEDEVICE ATRIBUICAO var .)
+
+
+state 43
+
+    (13) attrib -> SET NAMEDEVICE ATRIBUICAO actexecute .
+
+    PONTO           reduce using rule 13 (attrib -> SET NAMEDEVICE ATRIBUICAO actexecute .)
+    $end            reduce using rule 13 (attrib -> SET NAMEDEVICE ATRIBUICAO actexecute .)
+    SENAO           reduce using rule 13 (attrib -> SET NAMEDEVICE ATRIBUICAO actexecute .)
+
+
+state 44
+
+    (18) var -> NUM .
+
+    PONTO           reduce using rule 18 (var -> NUM .)
+    $end            reduce using rule 18 (var -> NUM .)
+    SENAO           reduce using rule 18 (var -> NUM .)
+    AND             reduce using rule 18 (var -> NUM .)
+    ENTAO           reduce using rule 18 (var -> NUM .)
+
+
+state 45
+
+    (19) var -> BOOL .
+
+    PONTO           reduce using rule 19 (var -> BOOL .)
+    $end            reduce using rule 19 (var -> BOOL .)
+    SENAO           reduce using rule 19 (var -> BOOL .)
+    AND             reduce using rule 19 (var -> BOOL .)
+    ENTAO           reduce using rule 19 (var -> BOOL .)
+
+
+state 46
+
+    (14) obsact -> SE obs ENTAO cmds .
+    (15) obsact -> SE obs ENTAO cmds . SENAO cmds
+
+  ! shift/reduce conflict for SENAO resolved as shift
+    PONTO           reduce using rule 14 (obsact -> SE obs ENTAO cmds .)
+    $end            reduce using rule 14 (obsact -> SE obs ENTAO cmds .)
+    SENAO           shift and go to state 52
+
+  ! SENAO           [ reduce using rule 14 (obsact -> SE obs ENTAO cmds .) ]
+
+
+state 47
+
+    (16) obs -> NAMEDEVICE oplogic var .
+    (17) obs -> NAMEDEVICE oplogic var . AND obs
+
+    ENTAO           reduce using rule 16 (obs -> NAMEDEVICE oplogic var .)
+    AND             shift and go to state 53
+
+
+state 48
+
+    (23) actexecute -> action LPAREN NAMEDEVICE RPAREN .
+
+    PONTO           reduce using rule 23 (actexecute -> action LPAREN NAMEDEVICE RPAREN .)
+    $end            reduce using rule 23 (actexecute -> action LPAREN NAMEDEVICE RPAREN .)
+    SENAO           reduce using rule 23 (actexecute -> action LPAREN NAMEDEVICE RPAREN .)
+
+
+state 49
+
+    (26) actalert -> ENVIAR ALERTA LPAREN MSG . RPAREN NAMEDEVICE
+    (27) actalert -> ENVIAR ALERTA LPAREN MSG . VIRGULA NAMEDEVICE RPAREN NAMEDEVICE
+    (28) actalert -> ENVIAR ALERTA LPAREN MSG . RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (29) actalert -> ENVIAR ALERTA LPAREN MSG . VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist
+
+    RPAREN          shift and go to state 54
+    VIRGULA         shift and go to state 55
+
+
+state 50
+
+    (4) device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE .
+
+    DISPOSITIVO     reduce using rule 4 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE .)
+    SET             reduce using rule 4 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE .)
+    SE              reduce using rule 4 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE .)
+    ENVIAR          reduce using rule 4 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE .)
+    LIGAR           reduce using rule 4 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE .)
+    DESLIGAR        reduce using rule 4 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE .)
+    VERIFICAR       reduce using rule 4 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE RBRACE .)
+
+
+state 51
+
+    (5) device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA . NAMEDEVICE RBRACE
+
+    NAMEDEVICE      shift and go to state 56
+
+
+state 52
+
+    (15) obsact -> SE obs ENTAO cmds SENAO . cmds
+    (6) cmds -> . cmd PONTO cmds
+    (7) cmds -> . cmd PONTO
+    (8) cmds -> . cmd
+    (9) cmd -> . attrib
+    (10) cmd -> . obsact
+    (11) cmd -> . act
+    (12) attrib -> . SET NAMEDEVICE ATRIBUICAO var
+    (13) attrib -> . SET NAMEDEVICE ATRIBUICAO actexecute
+    (14) obsact -> . SE obs ENTAO cmds
+    (15) obsact -> . SE obs ENTAO cmds SENAO cmds
+    (20) act -> . actexecute
+    (21) act -> . actalert
+    (22) actexecute -> . action NAMEDEVICE
+    (23) actexecute -> . action LPAREN NAMEDEVICE RPAREN
+    (26) actalert -> . ENVIAR ALERTA LPAREN MSG RPAREN NAMEDEVICE
+    (27) actalert -> . ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE
+    (28) actalert -> . ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (29) actalert -> . ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist
+    (30) action -> . LIGAR
+    (31) action -> . DESLIGAR
+    (32) action -> . VERIFICAR
+
+    SET             shift and go to state 10
+    SE              shift and go to state 12
+    ENVIAR          shift and go to state 15
+    LIGAR           shift and go to state 16
+    DESLIGAR        shift and go to state 17
+    VERIFICAR       shift and go to state 18
+
+    cmds                           shift and go to state 57
+    cmd                            shift and go to state 6
+    attrib                         shift and go to state 7
+    obsact                         shift and go to state 8
+    act                            shift and go to state 9
+    actexecute                     shift and go to state 11
+    actalert                       shift and go to state 13
+    action                         shift and go to state 14
+
+state 53
+
+    (17) obs -> NAMEDEVICE oplogic var AND . obs
+    (16) obs -> . NAMEDEVICE oplogic var
+    (17) obs -> . NAMEDEVICE oplogic var AND obs
+
+    NAMEDEVICE      shift and go to state 24
+
+    obs                            shift and go to state 58
+
+state 54
+
+    (26) actalert -> ENVIAR ALERTA LPAREN MSG RPAREN . NAMEDEVICE
+    (28) actalert -> ENVIAR ALERTA LPAREN MSG RPAREN . PARA TODOS DOIS_PONTOS devicelist
+
+    NAMEDEVICE      shift and go to state 59
+    PARA            shift and go to state 60
+
+
+state 55
+
+    (27) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA . NAMEDEVICE RPAREN NAMEDEVICE
+    (29) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA . NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist
+
+    NAMEDEVICE      shift and go to state 61
+
+
+state 56
+
+    (5) device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE . RBRACE
+
+    RBRACE          shift and go to state 62
+
+
+state 57
+
+    (15) obsact -> SE obs ENTAO cmds SENAO cmds .
+
+    PONTO           reduce using rule 15 (obsact -> SE obs ENTAO cmds SENAO cmds .)
+    $end            reduce using rule 15 (obsact -> SE obs ENTAO cmds SENAO cmds .)
+    SENAO           reduce using rule 15 (obsact -> SE obs ENTAO cmds SENAO cmds .)
+
+
+state 58
+
+    (17) obs -> NAMEDEVICE oplogic var AND obs .
+
+    ENTAO           reduce using rule 17 (obs -> NAMEDEVICE oplogic var AND obs .)
+
+
+state 59
+
+    (26) actalert -> ENVIAR ALERTA LPAREN MSG RPAREN NAMEDEVICE .
+
+    PONTO           reduce using rule 26 (actalert -> ENVIAR ALERTA LPAREN MSG RPAREN NAMEDEVICE .)
+    $end            reduce using rule 26 (actalert -> ENVIAR ALERTA LPAREN MSG RPAREN NAMEDEVICE .)
+    SENAO           reduce using rule 26 (actalert -> ENVIAR ALERTA LPAREN MSG RPAREN NAMEDEVICE .)
+
+
+state 60
+
+    (28) actalert -> ENVIAR ALERTA LPAREN MSG RPAREN PARA . TODOS DOIS_PONTOS devicelist
+
+    TODOS           shift and go to state 63
+
+
+state 61
+
+    (27) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE . RPAREN NAMEDEVICE
+    (29) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE . RPAREN PARA TODOS DOIS_PONTOS devicelist
+
+    RPAREN          shift and go to state 64
+
+
+state 62
+
+    (5) device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE .
+
+    DISPOSITIVO     reduce using rule 5 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE .)
+    SET             reduce using rule 5 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE .)
+    SE              reduce using rule 5 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE .)
+    ENVIAR          reduce using rule 5 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE .)
+    LIGAR           reduce using rule 5 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE .)
+    DESLIGAR        reduce using rule 5 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE .)
+    VERIFICAR       reduce using rule 5 (device -> DISPOSITIVO DOIS_PONTOS LBRACE NAMEDEVICE VIRGULA NAMEDEVICE RBRACE .)
+
+
+state 63
+
+    (28) actalert -> ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS . DOIS_PONTOS devicelist
+
+    DOIS_PONTOS     shift and go to state 65
+
+
+state 64
+
+    (27) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN . NAMEDEVICE
+    (29) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN . PARA TODOS DOIS_PONTOS devicelist
+
+    NAMEDEVICE      shift and go to state 66
+    PARA            shift and go to state 67
+
+
+state 65
+
+    (28) actalert -> ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS . devicelist
+    (24) devicelist -> . NAMEDEVICE VIRGULA devicelist
+    (25) devicelist -> . NAMEDEVICE
+
+    NAMEDEVICE      shift and go to state 69
+
+    devicelist                     shift and go to state 68
+
+state 66
+
+    (27) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE .
+
+    PONTO           reduce using rule 27 (actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE .)
+    $end            reduce using rule 27 (actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE .)
+    SENAO           reduce using rule 27 (actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN NAMEDEVICE .)
+
+
+state 67
+
+    (29) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA . TODOS DOIS_PONTOS devicelist
+
+    TODOS           shift and go to state 70
+
+
+state 68
+
+    (28) actalert -> ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist .
+
+    PONTO           reduce using rule 28 (actalert -> ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist .)
+    $end            reduce using rule 28 (actalert -> ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist .)
+    SENAO           reduce using rule 28 (actalert -> ENVIAR ALERTA LPAREN MSG RPAREN PARA TODOS DOIS_PONTOS devicelist .)
+
+
+state 69
+
+    (24) devicelist -> NAMEDEVICE . VIRGULA devicelist
+    (25) devicelist -> NAMEDEVICE .
+
+    VIRGULA         shift and go to state 71
+    PONTO           reduce using rule 25 (devicelist -> NAMEDEVICE .)
+    $end            reduce using rule 25 (devicelist -> NAMEDEVICE .)
+    SENAO           reduce using rule 25 (devicelist -> NAMEDEVICE .)
+
+
+state 70
+
+    (29) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS . DOIS_PONTOS devicelist
+
+    DOIS_PONTOS     shift and go to state 72
+
+
+state 71
+
+    (24) devicelist -> NAMEDEVICE VIRGULA . devicelist
+    (24) devicelist -> . NAMEDEVICE VIRGULA devicelist
+    (25) devicelist -> . NAMEDEVICE
+
+    NAMEDEVICE      shift and go to state 69
+
+    devicelist                     shift and go to state 73
+
+state 72
+
+    (29) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS . devicelist
+    (24) devicelist -> . NAMEDEVICE VIRGULA devicelist
+    (25) devicelist -> . NAMEDEVICE
+
+    NAMEDEVICE      shift and go to state 69
+
+    devicelist                     shift and go to state 74
+
+state 73
+
+    (24) devicelist -> NAMEDEVICE VIRGULA devicelist .
+
+    PONTO           reduce using rule 24 (devicelist -> NAMEDEVICE VIRGULA devicelist .)
+    $end            reduce using rule 24 (devicelist -> NAMEDEVICE VIRGULA devicelist .)
+    SENAO           reduce using rule 24 (devicelist -> NAMEDEVICE VIRGULA devicelist .)
+
+
+state 74
+
+    (29) actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist .
+
+    PONTO           reduce using rule 29 (actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist .)
+    $end            reduce using rule 29 (actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist .)
+    SENAO           reduce using rule 29 (actalert -> ENVIAR ALERTA LPAREN MSG VIRGULA NAMEDEVICE RPAREN PARA TODOS DOIS_PONTOS devicelist .)
+
+WARNING: 
+WARNING: Conflicts:
+WARNING: 
+WARNING: shift/reduce conflict for PONTO in state 6 resolved as shift
+WARNING: shift/reduce conflict for SENAO in state 46 resolved as shift
